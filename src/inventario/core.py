@@ -43,3 +43,7 @@ class Inventario:
     def bajo_stock(self, minimo: int) -> list:
         """Nombres de los productos con menos unidades que el mínimo, en orden alfabético."""
         return sorted(n for n, p in self._productos.items() if p["cantidad"] < minimo)
+
+    def unidades_para_reponer(self, nombre: str, objetivo: int) -> int:
+        """Unidades que hay que comprar para llegar al objetivo (0 si ya hay suficientes)."""
+        return max(0, objetivo - self.cantidad(nombre))
