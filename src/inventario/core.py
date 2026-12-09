@@ -46,4 +46,4 @@ class Inventario:
 
     def unidades_para_reponer(self, nombre: str, objetivo: int) -> int:
         """Unidades que hay que comprar para llegar al objetivo (0 si ya hay suficientes)."""
-        return objetivo - self.cantidad(nombre)
+        return max(0, objetivo - self.cantidad(nombre))
